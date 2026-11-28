@@ -330,7 +330,7 @@ namespace Embarques
                 String fecpedimento = Convert.ToString(row["pdn_fechap"]);
                 String aduan = Convert.ToString(row["pdn_aduana"]);
                 //fecha de cosecha/recepcion (pdn_fecha_cad) del producto con la que se surtira el pedido
-                String feccosecha = (row["pdn_fecha_cad"] == DBNull.Value) ? "" : Convert.ToDateTime(row["pdn_fecha_cad"]).ToString("dd/MM/yyyy");
+                String feccosecha = (row["pdn_fecha_cad"] == DBNull.Value) ? "" : "Cos: " + Convert.ToDateTime(row["pdn_fecha_cad"]).ToString("dd/MM/yyyy");
 
 
 
@@ -342,7 +342,7 @@ namespace Embarques
                 PointF drawpedi = new PointF(30.0f, cont + 13);
                 PointF drawfecpedi = new PointF(100.0F, cont + 13);
                 PointF drawadua = new PointF(170.0F, cont + 13);
-                PointF drawfeccos = new PointF(240.0F, cont + 13);
+                PointF drawfeccos = new PointF(30.0F, cont + 13);
 
                 PointF drawtar = new PointF(720.0F, cont);
                 PointF drawsubcli = new PointF(720.0F, cont + 13);
@@ -426,7 +426,6 @@ namespace Embarques
             e.Graphics.DrawString(drawstring10, drawFont, drawBrush, drawpoint7);//
             e.Graphics.DrawString(drawstring11, drawFont, drawBrush, drawpoint8);//
             e.Graphics.DrawString(drawstring12, drawFont, drawBrush, drawpoint9);//
-            e.Graphics.DrawString("Fecha Cos.", drawFont, drawBrush, new PointF(240.0F, drawpoint9.Y + drawFont.GetHeight(e.Graphics)));//encabezado de la columna Fecha de cosecha
             e.Graphics.DrawString(drawString2, drawFont, drawBrush, drawPoint4);//linea2
             e.Graphics.DrawString(drawString2, drawFont, drawBrush, drawPoint5);//linea3                       
 
