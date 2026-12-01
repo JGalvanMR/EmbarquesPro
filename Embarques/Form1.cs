@@ -3669,7 +3669,7 @@ namespace Embarques
         //    }
         //}
 
-        public void SendMail(string Dest, string Archivo, string mBody, string mAsunto, string ArchivoPDF)
+        public bool SendMail(string Dest, string Archivo, string mBody, string mAsunto, string ArchivoPDF)
         {
             MailMessage msg = new MailMessage();
             MailMessage email = new MailMessage();
@@ -3677,7 +3677,13 @@ namespace Embarques
             string[] destinatarios = Dest.Split(';');
             foreach (string destinos in destinatarios)
             {
-                email.To.Add(new MailAddress(destinos));
+                if (destinos.Trim().Length > 0)
+                    email.To.Add(new MailAddress(destinos.Trim()));
+            }
+            if (email.To.Count == 0)
+            {
+                MessageBox.Show("correo no enviado\r\nNo hay destinatarios", "AVISO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
             //email.To.Add(new MailAddress("gcamacho@mrlucky.com.mx"));
 
@@ -3698,31 +3704,23 @@ namespace Embarques
             string rutaDirectorio = @"C:\Reportes\";
             string patronBusqueda = "*" + Fact + ".xls"; // O buscar un nombre específico como "reporte*.xlsx"
             // Devuelve un arreglo con todas las rutas que coinciden
-            string[] archivos = System.IO.Directory.GetFiles(rutaDirectorio, patronBusqueda, System.IO.SearchOption.TopDirectoryOnly);
-            foreach (string archivo in archivos)
+            if (System.IO.Directory.Exists(rutaDirectorio))
             {
-                // Agrega los archivos encontrados a un ListBox (lstArchivos)
-                email.Attachments.Add(new Attachment(System.IO.Path.GetFileName(archivo)));
+                string[] archivos = System.IO.Directory.GetFiles(rutaDirectorio, patronBusqueda, System.IO.SearchOption.TopDirectoryOnly);
+                foreach (string archivo in archivos)
+                    email.Attachments.Add(new Attachment(archivo));
             }
-            SmtpClient smtp = new SmtpClient();
-            smtp.Host = "mail.grupou.net"; // "mail1.mrlucky.com.mx";
-            smtp.Port = 587;
-            //smtp.EnableSsl = true;
-            //smtp.UseDefaultCredentials = false;
-            smtp.Credentials = new NetworkCredential("sistemasgab@grupou.net", "29*8As58WrTK");
-
-            System.Net.ServicePointManager.ServerCertificateValidationCallback +=
-    (s, cert, chain, sslPolicyErrors) => true;
-
             try
             {
-                smtp.Send(email);
+                CorreoGraph.Enviar(email);
                 email.Dispose();
                 MessageBox.Show("correo enviado", "AVISO", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("correo no enviado\r\n" + ex.ToString(), "AVISO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 

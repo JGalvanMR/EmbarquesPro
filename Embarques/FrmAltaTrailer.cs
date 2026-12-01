@@ -1237,19 +1237,9 @@ namespace Embarques
             email.IsBodyHtml = true;
             email.Priority = MailPriority.Normal;
 
-            SmtpClient smtp = new SmtpClient();
-            smtp.Host = "mail1.mrlucky.com.mx";
-            smtp.Port = 587;
-            smtp.EnableSsl = true;
-            smtp.UseDefaultCredentials = false;
-            //smtp.Credentials = new NetworkCredential("dmunoz", "GuIraSis003$1234");
-            smtp.Credentials = new NetworkCredential(correofrom, contraseñacorreo);
-
-            System.Net.ServicePointManager.ServerCertificateValidationCallback += (s, cert, chain, sslPolicyErrors) => true;
-
             try
             {
-                smtp.Send(email);
+                CorreoGraph.Enviar(email);
                 email.Dispose();
                 MessageBox.Show("correo enviado Correctamente");
 
@@ -1818,19 +1808,9 @@ namespace Embarques
 
 
 
-            SmtpClient smtp = new SmtpClient();
-            smtp.Host = "mail1.mrlucky.com.mx";
-            smtp.Port = 587;
-            smtp.EnableSsl = true;
-            smtp.UseDefaultCredentials = false;
-            //smtp.Credentials = new NetworkCredential("dmunoz", "GuIraSis003$1234");
-            smtp.Credentials = new NetworkCredential(correofrom, contraseñacorreo);
-
-            System.Net.ServicePointManager.ServerCertificateValidationCallback += (s, cert, chain, sslPolicyErrors) => true;
-
             try
             {
-                smtp.Send(email);
+                CorreoGraph.Enviar(email);
                 email.Dispose();
                 MessageBox.Show("correo enviado Correctamente");
 

@@ -121,6 +121,8 @@
     <Compile Include="ConsDetSplit.Designer.cs">
       <DependentUpon>ConsDetSplit.cs</DependentUpon>
     </Compile>
+    <Compile Include="CorreoGraph.cs" />
+    <Compile Include="CorreoGraphSecreto.cs" />
     <Compile Include="ConsDistEmb.cs">
       <SubType>Form</SubType>
     </Compile>

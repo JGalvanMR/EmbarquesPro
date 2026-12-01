@@ -761,7 +761,7 @@ namespace Embarques
                     cmd = new SqlCommand(query, thisConnecion);
                     try
                     {
-                        ORDENES = ORDENES + cmd.ExecuteScalar().ToString() + ", ";
+                        ORDENES = ORDENES + Convert.ToString(cmd.ExecuteScalar()) + ", ";
                     }
                     catch
                     {
@@ -1342,15 +1342,21 @@ namespace Embarques
             if ((System.DateTime.Now.Date - mfe).Days < 3)
                 if (SinSurtir.Rows.Count > 0 && LblEnvDif.Text == "N")
                 {
+                    Cuentas = "";
                     foreach (DataRow row in CorreosEmb.Select("CNTE_CLAVE = 'FALTANTES'"))
                         Cuentas = row["EMAIL_DEST"].ToString().Trim();
+                    if (Cuentas.Length > 0 && Vendedor != null && Vendedor.Trim().Length > 0 && !Cuentas.EndsWith(";") && !Vendedor.TrimStart().StartsWith(";"))
+                        Cuentas += ";";
                     //Fr1.SendMail("ricardo.cortes@mrlucky.com.mx;fjcastrejon@mrlucky.com.mx;mdelrio@mrlucky.com.mx;ahernandez@mrlucky.com.mx;embarques@mrlucky.com.mx;jgonzalez@mrlucky.com.mx;supervisorcamfrias@mrlucky.com.mx;ensaladas@mrlucky.com.mx;musabiaga@mrlucky.com.mx;logistica@mrlucky.com.mx;dmunoz@mrlucky.com.mx" + Vendedor, "", cap, "Envio De Faltantes de Embarques " + Program.MyGlobal.PubNoTrailer + "Factura No. " + Program.MyGlobal.PubFact, "");
-                    Fr1.SendMail(Cuentas + Vendedor, "", cap, "Envio De Faltantes de Embarques " + Program.MyGlobal.PubNoTrailer.Trim() + "Factura No. " + Program.MyGlobal.PubFact, "");
-                    thisConnecion.Open();
-                    string Cadena = "Update tb_mstr_trailer set EnvioDif = 'S' WHERE no_trailer = '" + Program.MyGlobal.PubNoTrailer.Trim() + "' and hora_trailer = '" + Program.MyGlobal.PubFecEmb + "'";
-                    SqlCommand cmd = new SqlCommand(Cadena, thisConnecion);
-                    cmd.ExecuteNonQuery();
-                    thisConnecion.Close();
+                    bool enviado = Fr1.SendMail(Cuentas + Vendedor, "", cap, "Envio De Faltantes de Embarques " + Program.MyGlobal.PubNoTrailer.Trim() + "Factura No. " + Program.MyGlobal.PubFact, "");
+                    if (enviado)
+                    {
+                        thisConnecion.Open();
+                        string Cadena = "Update tb_mstr_trailer set EnvioDif = 'S' WHERE no_trailer = '" + Program.MyGlobal.PubNoTrailer.Trim() + "' and hora_trailer = '" + Program.MyGlobal.PubFecEmb + "'";
+                        SqlCommand cmd = new SqlCommand(Cadena, thisConnecion);
+                        cmd.ExecuteNonQuery();
+                        thisConnecion.Close();
+                    }
                 }
             Utilerias.Class1.registrar_movimiento(DateTime.Now, Environment.MachineName, Utilerias.Class1.Usu_login, "A", "7.1", Program.MyGlobal.PubNoTrailer.Trim(), " Impresion del Reporte PedVsSur " + Program.MyGlobal.PubFact + " " + Program.MyGlobal.PubFecEmb + " Cliente: " + LblCli.Text.Trim(), "SIPGAB");
         }
@@ -2402,19 +2408,9 @@ namespace Embarques
                     email.Attachments.Add(new Attachment(archivo));
                 }
             }
-            SmtpClient smtp = new SmtpClient();
-            smtp.Host = "mail1.mrlucky.com.mx";
-            smtp.Port = 587;
-            smtp.EnableSsl = true;
-            smtp.UseDefaultCredentials = false;
-            smtp.Credentials = new NetworkCredential("ricardo.cortes", "rcedillo");
-
-            System.Net.ServicePointManager.ServerCertificateValidationCallback +=
-    (s, cert, chain, sslPolicyErrors) => true;
-
             try
             {
-                smtp.Send(email);
+                CorreoGraph.Enviar(email);
                 email.Dispose();
                 MessageBox.Show("correo enviado", "AVISO", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
