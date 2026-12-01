@@ -320,6 +320,8 @@ namespace Embarques
                 String pedimento = string.Format("{0,15}", Convert.ToString(Ped["pdn_pedimento"]));
                 String fecpedimento = Convert.ToString(Ped["pdn_fechap"]);
                 String aduan = Convert.ToString(Ped["pdn_aduana"]);
+                //fecha de cosecha/recepcion (pdn_fecha_cad) del producto con la que se surtira el pedido
+                String feccosecha = (Ped["pdn_fecha_cad"] == DBNull.Value) ? "" : "Cos: " + Convert.ToDateTime(Ped["pdn_fecha_cad"]).ToString("dd/MM/yyyy");
 
                 PointF drawPointlin = new PointF(0.0F, cont);
                 PointF drawPointProd = new PointF(30.0f, cont);
@@ -329,6 +331,7 @@ namespace Embarques
                 PointF drawpedi = new PointF(30.0f, cont + 13);
                 PointF drawfecpedi = new PointF(100.0F, cont + 13);
                 PointF drawadua = new PointF(170.0F, cont + 13);
+                PointF drawfeccos = new PointF(30.0F, cont + 13);
 
                 PointF drawtar = new PointF(720.0F, cont);
                 PointF drawsubcli = new PointF(720.0F, cont + 13);
@@ -342,6 +345,7 @@ namespace Embarques
                 e.Graphics.DrawString(pedimento, drawFont, drawBrush, drawpedi);
                 e.Graphics.DrawString(fecpedimento, drawFont, drawBrush, drawfecpedi);
                 e.Graphics.DrawString(aduan, drawFont, drawBrush, drawadua);
+                e.Graphics.DrawString(feccosecha, drawFont, drawBrush, drawfeccos);
 
                 e.Graphics.DrawString(tarima, drawFont3, drawBrush, drawtar);
                 e.Graphics.DrawString(subcli, drawFont3, drawBrush, drawsubcli);

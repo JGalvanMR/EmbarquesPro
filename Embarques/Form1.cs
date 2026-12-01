@@ -43,6 +43,7 @@ namespace Embarques
         DataTable CatVehi = new DataTable();
         DataTable Trailers = new DataTable();
         DataTable SplitSur = new DataTable();
+        DataTable Ped = new DataTable();
         public static DataTable TOTALINV = new DataTable(); //(PROD_CLAVE C(10), NOMPROD C(50), CANTIDAD N(8), SURTIDO N(8))
         public static string RegistroEmb = "";
         int NReg = 0, TotReg = 0;
@@ -792,24 +793,24 @@ namespace Embarques
             DateTime dt = DateTime.Now;
             //int cont = 148, cont1 = 165;
             int cont = 148, cont1 = 160, cont2 = 160;
-            thisConnecion.Open();
-            SqlCommand cmnd2;
-            string Cadena = "";
-            string DB = "";
-            if (Program.MyGlobal.TipoPed == "NAL")
-                DB = "TB_MSTR_PEDIDOS_NAL";
-            else
-                DB = "TB_MSTR_PEDIDOS_EXP";
-            Cadena = "SELECT A.*,B.PDN_MONTO_TRANSPORTE,B.CVE_SUBCLI,B.CNTE_CLAVE,B.PROV_CLAVE,B.PDN_TRANSPORTE,B.PDN_OBSERVACION,B.PDN_PEDSIGMA,B.ryandigital,B.PDN_SELLO,C.PROD_NOMBRE,C.prod_num_tarimas FROM " + DB + " B, TB_DET_PEDIDOS A, TB_CAT_PRODUCTO C WHERE B.PDN_FOLIO = '" + Program.MyGlobal.NoPedido.ToString() + "' AND B.PDN_TIPO = '" + Program.MyGlobal.TipoPed + "' AND  B.PDN_FOLIO = A.PDN_FOLIO AND B.PDN_TIPO = A.PDN_TIPO AND A.PROD_CLAVE = C.PROD_CLAVE ORDER BY C.PROD_NOMBRE";
-            cmnd2 = thisConnecion.CreateCommand();
-            cmnd2.CommandText = Cadena;
-            SqlDataReader Ped;
-            Ped = cmnd2.ExecuteReader();
+            //thisConnecion.Open();
+            //SqlCommand cmnd2;
+            //string Cadena = "";
+            //string DB = "";
+            //if (Program.MyGlobal.TipoPed == "NAL")
+            //    DB = "TB_MSTR_PEDIDOS_NAL";
+            //else
+            //    DB = "TB_MSTR_PEDIDOS_EXP";
+            //Cadena = "SELECT A.*,B.PDN_MONTO_TRANSPORTE,B.CVE_SUBCLI,B.CNTE_CLAVE,B.PROV_CLAVE,B.PDN_TRANSPORTE,B.PDN_OBSERVACION,B.PDN_PEDSIGMA,B.ryandigital,B.PDN_SELLO,C.PROD_NOMBRE,C.prod_num_tarimas FROM " + DB + " B, TB_DET_PEDIDOS A, TB_CAT_PRODUCTO C WHERE B.PDN_FOLIO = '" + Program.MyGlobal.NoPedido.ToString() + "' AND B.PDN_TIPO = '" + Program.MyGlobal.TipoPed + "' AND  B.PDN_FOLIO = A.PDN_FOLIO AND B.PDN_TIPO = A.PDN_TIPO AND A.PROD_CLAVE = C.PROD_CLAVE ORDER BY C.PROD_NOMBRE";
+            //cmnd2 = thisConnecion.CreateCommand();
+            //cmnd2.CommandText = Cadena;
+            //SqlDataReader Ped;
+            //Ped = cmnd2.ExecuteReader();
 
             //SqlDataAdapter da = new SqlDataAdapter(Cadena, thisConnecion);
             //SqlCommand cmd = new SqlCommand(Cadena);
             //cmd.Connection = thisConnecion;
-            // Ped = cmd.ExecuteReader();
+            //Ped = cmd.ExecuteReader();
 
             string sub_cli = "", TxtCve = "", Nomcli = "", txttalonemb = "";
             string MnomProv = "", PedObs = "", PedSigma = "";
@@ -843,48 +844,51 @@ namespace Embarques
 
             #region
             decimal resulta = 0;
-            while (Ped.Read())
+            for(int j = NReg; j < Ped.Rows.Count; j++)
+            //while (Ped.Read())
             {
-                tarima = getNombreTarima(Ped["pdn_tipotar"].ToString().Trim());
-                subcli = Ped["pdn_subcli"].ToString().Trim();
+                tarima = getNombreTarima(Ped.Rows[j]["pdn_tipotar"].ToString().Trim());
+                subcli = Ped.Rows[j]["pdn_subcli"].ToString().Trim();
 
-                sub_cli = Ped["CVE_SUBCLI"].ToString();
-                TxtCve = Ped["CNTE_CLAVE"].ToString();
+                sub_cli = Ped.Rows[j]["CVE_SUBCLI"].ToString();
+                TxtCve = Ped.Rows[j]["CNTE_CLAVE"].ToString();
                 //Nomcli = Ped["CNTE_NOMBRE"].ToString();
-                txttalonemb = Ped["pdn_transporte"].ToString();
-                PedObs = Ped["pdn_observacion"].ToString();
-                PedSigma = Ped["pdn_pedsigma"].ToString();
-                ryandigital = Ped["ryandigital"].ToString();
-                PedSello = Ped["pdn_sello"].ToString();
-                if (Convert.ToInt32(Ped["prod_num_tarimas"]) != 0)
-                    resulta = Convert.ToDecimal(Ped["pdn_num_unidades"]) / Convert.ToInt32(Ped["prod_num_tarimas"]);
+                txttalonemb = Ped.Rows[j]["pdn_transporte"].ToString();
+                PedObs = Ped.Rows[j]["pdn_observacion"].ToString();
+                PedSigma = Ped.Rows[j]["pdn_pedsigma"].ToString();
+                ryandigital = Ped.Rows[j]["ryandigital"].ToString();
+                PedSello = Ped.Rows[j]["pdn_sello"].ToString();
+                if (Convert.ToInt32(Ped.Rows[j]["prod_num_tarimas"]) != 0)
+                    resulta = Convert.ToDecimal(Ped.Rows[j]["pdn_num_unidades"]) / Convert.ToInt32(Ped.Rows[j]["prod_num_tarimas"]);
 
-                drawLinea = string.Format("{0}", Convert.ToString(Ped["lin_CLAVE"]));
-                drawProd = string.Format("{0}\t{1}", Convert.ToString(Ped["prod_clave"]), Convert.ToString(Ped["prod_nombre"]));
+                drawLinea = string.Format("{0}", Convert.ToString(Ped.Rows[j]["lin_CLAVE"]));
+                drawProd = string.Format("{0}\t{1}", Convert.ToString(Ped.Rows[j]["prod_clave"]), Convert.ToString(Ped.Rows[j]["prod_nombre"]));
                 drawPedi = string.Format("|               |                     |    \t\t            |\r\n");
                 //drawPedi = string.Format("|               |                          \t|  \t\t|  \t\t\t\r\n");
-                drawcajas = (Convert.ToDecimal(Ped["PDN_NUM_UNIDADES"])).ToString("#,###,###");
+                drawcajas = (Convert.ToDecimal(Ped.Rows[j]["PDN_NUM_UNIDADES"])).ToString("#,###,###");
                 drawtaraprox = resulta.ToString("0.00");
 
-                if (Convert.ToString(Ped["pdn_observaciones"]).ToString().Trim().Length > 30)
+                if (Convert.ToString(Ped.Rows[j]["pdn_observaciones"]).ToString().Trim().Length > 30)
                 {
-                    String cadena = Convert.ToString(Ped["pdn_observaciones"]).Substring(0, 30);
+                    String cadena = Convert.ToString(Ped.Rows[j]["pdn_observaciones"]).Substring(0, 30);
                     PointF drawPointobs = new PointF(620.0F, cont);
-                    String cadena2 = Convert.ToString(Ped["pdn_observaciones"]).Substring(30);
+                    String cadena2 = Convert.ToString(Ped.Rows[j]["pdn_observaciones"]).Substring(30);
                     PointF drawPointobs2 = new PointF(620.0F, cont + 13);
                     e.Graphics.DrawString(cadena, drawFont, drawBrush, drawPointobs);
                     e.Graphics.DrawString(cadena2, drawFont, drawBrush, drawPointobs2);
                 }
                 else
                 {
-                    drawobsprod = Convert.ToString(Ped["pdn_observaciones"]);
+                    drawobsprod = Convert.ToString(Ped.Rows[j]["pdn_observaciones"]);
                     PointF drawPointobs = new PointF(620.0F, cont);
                     e.Graphics.DrawString(drawobsprod, drawFont, drawBrush, drawPointobs);
                 }
 
-                String pedimento = string.Format("{0,15}", Convert.ToString(Ped["pdn_pedimento"]));
-                String fecpedimento = Convert.ToString(Ped["pdn_fechap"]);
-                String aduan = Convert.ToString(Ped["pdn_aduana"]);
+                String pedimento = string.Format("{0,15}", Convert.ToString(Ped.Rows[j]["pdn_pedimento"]));
+                String fecpedimento = Convert.ToString(Ped.Rows[j]["pdn_fechap"]);
+                String aduan = Convert.ToString(Ped.Rows[j]["pdn_aduana"]);
+                //fecha de cosecha/recepcion (pdn_fecha_cad) del producto con la que se surtira el pedido
+                String feccosecha = (Ped.Rows[j]["pdn_fecha_cad"] == DBNull.Value) ? "" : "Cos: " + Convert.ToDateTime(Ped.Rows[j]["pdn_fecha_cad"]).ToString("dd/MM/yyyy");
 
                 PointF drawPointlin = new PointF(0.0F, cont);
                 PointF drawPointProd = new PointF(30.0f, cont);
@@ -894,6 +898,7 @@ namespace Embarques
                 PointF drawpedi = new PointF(30.0f, cont + 13);
                 PointF drawfecpedi = new PointF(100.0F, cont + 13);
                 PointF drawadua = new PointF(170.0F, cont + 13);
+                PointF drawfeccos = new PointF(30.0F, cont + 13);
 
                 PointF drawtar = new PointF(720.0F, cont);
                 PointF drawsubcli = new PointF(720.0F, cont + 13);
@@ -906,6 +911,7 @@ namespace Embarques
                 e.Graphics.DrawString(pedimento, drawFont, drawBrush, drawpedi);
                 e.Graphics.DrawString(fecpedimento, drawFont, drawBrush, drawfecpedi);
                 e.Graphics.DrawString(aduan, drawFont, drawBrush, drawadua);
+                e.Graphics.DrawString(feccosecha, drawFont, drawBrush, drawfeccos);
 
                 e.Graphics.DrawString(tarima, drawFont3, drawBrush, drawtar);
                 e.Graphics.DrawString(subcli, drawFont3, drawBrush, drawsubcli);
@@ -916,20 +922,22 @@ namespace Embarques
                 e.Graphics.DrawString(drawString2, drawFont, drawBrush, drawPoint7);
                 cont1 = cont1 + 30;
                 cont2 = cont2 + 30;
-                sumapedido = sumapedido + Convert.ToInt32(Ped["pdn_num_unidades"]);
+                sumapedido = sumapedido + Convert.ToInt32(Ped.Rows[j]["pdn_num_unidades"]);
                 sumataraprox = sumataraprox + resulta;
                 enteros = Math.Truncate(resulta);
                 sumacomp = sumacomp + enteros;
                 decimales = enteros - resulta;
                 sumasplit = sumasplit + decimales;
-                Tope++;
-                if (Tope > 25)
+                //Tope++;
+                NReg++;
+                if ( NReg == 18 || NReg == 36 || NReg == 54)
                 {
                     e.HasMorePages = true;
                     Tope = 0;
+                    break;
                 }
-
-                e.HasMorePages = false;
+                else if (TotReg == NReg)
+                    e.HasMorePages = false;
             }//for
 
             String drawString;
@@ -1032,8 +1040,8 @@ namespace Embarques
             #endregion
             sumataraprox = sumacomp = sumasplit = decimales = enteros = 0;
             sumapedido = 0;
-            e.HasMorePages = false;
-            thisConnecion.Close();
+            //e.HasMorePages = false;
+            //thisConnecion.Close();
 
         }
 
@@ -1073,6 +1081,21 @@ namespace Embarques
                         Program.MyGlobal.NoPedido = Convert.ToInt32(DGPedidos.CurrentRow.Cells["PEDIDO"].Value);
                         Program.MyGlobal.TipoPed = DGPedidos.CurrentRow.Cells["TIPO"].Value.ToString();
                         Tope = 0;
+                        NReg = 0; TotReg = DGPedidos.Rows.Count;
+                        thisConnecion.Open();
+                        //SqlCommand cmnd2;
+                        string Cadena = "";
+                        string DB = "";
+                        if (Program.MyGlobal.TipoPed == "NAL")
+                            DB = "TB_MSTR_PEDIDOS_NAL";
+                        else
+                            DB = "TB_MSTR_PEDIDOS_EXP";
+                        Cadena = "SELECT A.*,B.PDN_MONTO_TRANSPORTE,B.CVE_SUBCLI,B.CNTE_CLAVE,B.PROV_CLAVE,B.PDN_TRANSPORTE,B.PDN_OBSERVACION,B.PDN_PEDSIGMA,B.ryandigital,B.PDN_SELLO,C.PROD_NOMBRE,C.prod_num_tarimas FROM " + DB + " B, TB_DET_PEDIDOS A, TB_CAT_PRODUCTO C WHERE B.PDN_FOLIO = '" + Program.MyGlobal.NoPedido.ToString() + "' AND B.PDN_TIPO = '" + Program.MyGlobal.TipoPed + "' AND  B.PDN_FOLIO = A.PDN_FOLIO AND B.PDN_TIPO = A.PDN_TIPO AND A.PROD_CLAVE = C.PROD_CLAVE ORDER BY C.PROD_NOMBRE";
+                        SqlDataAdapter da = new SqlDataAdapter(Cadena, thisConnecion);
+                        DataSet ds = new DataSet();
+                        da.Fill(ds, "Ped");
+                        Ped = ds.Tables["Ped"];
+                        
                         pd.PrintPage += new PrintPageEventHandler(this.printDocument1_PrintPage);
                         //if (Utilerias.Nombre_impresora == null)
                         //{
@@ -1089,9 +1112,9 @@ namespace Embarques
                         //pv.Document = pd;
                         //pv.ShowDialog();
                         #endregion
-
+                        thisConnecion.Close();
                         thisConnecion.Open();
-                        string Cadena = "";
+                        Cadena = "";
                         if (Program.MyGlobal.TipoPed.Trim() == "NAL")
                             Cadena = "Update tb_mstr_pedidos_nal set pdn_impreso = 'S', pdn_fechaimp = '" + System.DateTime.Now.ToString("dd/MM/yyyy HH:mm") + "' WHERE pdn_folio = '" + Program.MyGlobal.NoPedido.ToString() + "' AND PDN_TIPO = '" + Program.MyGlobal.TipoPed + "'";
                         else
@@ -3646,7 +3669,7 @@ namespace Embarques
         //    }
         //}
 
-        public void SendMail(string Dest, string Archivo, string mBody, string mAsunto, string ArchivoPDF)
+        public bool SendMail(string Dest, string Archivo, string mBody, string mAsunto, string ArchivoPDF)
         {
             MailMessage msg = new MailMessage();
             MailMessage email = new MailMessage();
@@ -3654,7 +3677,13 @@ namespace Embarques
             string[] destinatarios = Dest.Split(';');
             foreach (string destinos in destinatarios)
             {
-                email.To.Add(new MailAddress(destinos));
+                if (destinos.Trim().Length > 0)
+                    email.To.Add(new MailAddress(destinos.Trim()));
+            }
+            if (email.To.Count == 0)
+            {
+                MessageBox.Show("correo no enviado\r\nNo hay destinatarios", "AVISO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
             //email.To.Add(new MailAddress("gcamacho@mrlucky.com.mx"));
 
@@ -3675,31 +3704,23 @@ namespace Embarques
             string rutaDirectorio = @"C:\Reportes\";
             string patronBusqueda = "*" + Fact + ".xls"; // O buscar un nombre específico como "reporte*.xlsx"
             // Devuelve un arreglo con todas las rutas que coinciden
-            string[] archivos = System.IO.Directory.GetFiles(rutaDirectorio, patronBusqueda, System.IO.SearchOption.TopDirectoryOnly);
-            foreach (string archivo in archivos)
+            if (System.IO.Directory.Exists(rutaDirectorio))
             {
-                // Agrega los archivos encontrados a un ListBox (lstArchivos)
-                email.Attachments.Add(new Attachment(System.IO.Path.GetFileName(archivo)));
+                string[] archivos = System.IO.Directory.GetFiles(rutaDirectorio, patronBusqueda, System.IO.SearchOption.TopDirectoryOnly);
+                foreach (string archivo in archivos)
+                    email.Attachments.Add(new Attachment(archivo));
             }
-            SmtpClient smtp = new SmtpClient();
-            smtp.Host = "mail1.mrlucky.com.mx";
-            smtp.Port = 587;
-            smtp.EnableSsl = true;
-            smtp.UseDefaultCredentials = false;
-            smtp.Credentials = new NetworkCredential("ricardo.cortes", "rcedillo");
-
-            System.Net.ServicePointManager.ServerCertificateValidationCallback +=
-    (s, cert, chain, sslPolicyErrors) => true;
-
             try
             {
-                smtp.Send(email);
+                CorreoGraph.Enviar(email);
                 email.Dispose();
                 MessageBox.Show("correo enviado", "AVISO", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("correo no enviado\r\n" + ex.ToString(), "AVISO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 
@@ -5137,6 +5158,8 @@ namespace Embarques
                 String pedimento = string.Format("{0,15}", Convert.ToString(Ped["pdn_pedimento"]));
                 String fecpedimento = Convert.ToString(Ped["pdn_fechap"]);
                 String aduan = Convert.ToString(Ped["pdn_aduana"]);
+                //fecha de cosecha/recepcion (pdn_fecha_cad) del producto con la que se surtira el pedido
+                String feccosecha = (Ped["pdn_fecha_cad"] == DBNull.Value) ? "" : "Cos: " + Convert.ToDateTime(Ped["pdn_fecha_cad"]).ToString("dd/MM/yyyy");
 
                 PointF drawPointlin = new PointF(0.0F, cont);
                 PointF drawPointProd = new PointF(30.0f, cont);
@@ -5146,6 +5169,7 @@ namespace Embarques
                 PointF drawpedi = new PointF(30.0f, cont + 13);
                 PointF drawfecpedi = new PointF(100.0F, cont + 13);
                 PointF drawadua = new PointF(170.0F, cont + 13);
+                PointF drawfeccos = new PointF(30.0F, cont + 13);
 
                 PointF drawtar = new PointF(720.0F, cont);
                 PointF drawsubcli = new PointF(720.0F, cont + 13);
@@ -5158,6 +5182,7 @@ namespace Embarques
                 e.Graphics.DrawString(pedimento, drawFont, drawBrush, drawpedi);
                 e.Graphics.DrawString(fecpedimento, drawFont, drawBrush, drawfecpedi);
                 e.Graphics.DrawString(aduan, drawFont, drawBrush, drawadua);
+                e.Graphics.DrawString(feccosecha, drawFont, drawBrush, drawfeccos);
 
                 e.Graphics.DrawString(tarima, drawFont3, drawBrush, drawtar);
                 e.Graphics.DrawString(subcli, drawFont3, drawBrush, drawsubcli);
