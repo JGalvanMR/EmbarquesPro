@@ -1350,7 +1350,7 @@ namespace Embarques
                         Cuentas += ";";
                     //Fr1.SendMail("ricardo.cortes@mrlucky.com.mx;fjcastrejon@mrlucky.com.mx;mdelrio@mrlucky.com.mx;ahernandez@mrlucky.com.mx;embarques@mrlucky.com.mx;jgonzalez@mrlucky.com.mx;supervisorcamfrias@mrlucky.com.mx;ensaladas@mrlucky.com.mx;musabiaga@mrlucky.com.mx;logistica@mrlucky.com.mx;dmunoz@mrlucky.com.mx" + Vendedor, "", cap, "Envio De Faltantes de Embarques " + Program.MyGlobal.PubNoTrailer + "Factura No. " + Program.MyGlobal.PubFact, "");
                     LogFaltantes("Intentando envio. Destinatarios='" + Cuentas + Vendedor + "'");
-                    bool enviado = Fr1.SendMail(Cuentas + Vendedor, "", cap, "Envio De Faltantes de Embarques " + Program.MyGlobal.PubNoTrailer.Trim() + "Factura No. " + Program.MyGlobal.PubFact, "");
+                    bool enviado = Fr1.SendMail(Cuentas + Vendedor, "", cap, "Envio De Faltantes de Embarques " + Program.MyGlobal.PubNoTrailer.Trim() + " Factura No. " + Program.MyGlobal.PubFact, "");
                     LogFaltantes("Resultado envio=" + enviado);
                     if (enviado)
                     {
