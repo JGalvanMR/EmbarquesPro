@@ -1157,7 +1157,7 @@ namespace Embarques
                         {
                             if (Vendedor.IndexOf(rows["usu_email"].ToString().Trim()) == -1)
                             {
-                                Vendedor += " ;" + rows["usu_email"].ToString().Trim();
+                                Vendedor += ";" + rows["usu_email"].ToString().Trim();
                                 //Elaboro = rows["usu_email"].ToString().Trim();
                             }
                         }
@@ -2197,7 +2197,7 @@ namespace Embarques
                         {
                             if (Vendedor.IndexOf(rows["usu_email"].ToString().Trim()) == -1)
                             {
-                                Vendedor += " ;" + rows["usu_email"].ToString().Trim();
+                                Vendedor += ";" + rows["usu_email"].ToString().Trim();
                                 //Elaboro = rows["usu_email"].ToString().Trim();
                             }
                         }
