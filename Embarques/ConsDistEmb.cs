@@ -1339,6 +1339,7 @@ namespace Embarques
             }
             DateTime mfe = Convert.ToDateTime(Program.MyGlobal.PubFecEmb.ToString());
             int prueba = (System.DateTime.Now.Date - mfe).Days;
+            LogFaltantes("Trailer=" + Program.MyGlobal.PubNoTrailer.Trim() + " Fecha=" + Program.MyGlobal.PubFecEmb + " Dias=" + prueba + " FilasSinSurtir=" + SinSurtir.Rows.Count + " EnvioDif='" + LblEnvDif.Text + "'");
             if ((System.DateTime.Now.Date - mfe).Days < 3)
                 if (SinSurtir.Rows.Count > 0 && LblEnvDif.Text == "N")
                 {
@@ -1348,7 +1349,9 @@ namespace Embarques
                     if (Cuentas.Length > 0 && Vendedor != null && Vendedor.Trim().Length > 0 && !Cuentas.EndsWith(";") && !Vendedor.TrimStart().StartsWith(";"))
                         Cuentas += ";";
                     //Fr1.SendMail("ricardo.cortes@mrlucky.com.mx;fjcastrejon@mrlucky.com.mx;mdelrio@mrlucky.com.mx;ahernandez@mrlucky.com.mx;embarques@mrlucky.com.mx;jgonzalez@mrlucky.com.mx;supervisorcamfrias@mrlucky.com.mx;ensaladas@mrlucky.com.mx;musabiaga@mrlucky.com.mx;logistica@mrlucky.com.mx;dmunoz@mrlucky.com.mx" + Vendedor, "", cap, "Envio De Faltantes de Embarques " + Program.MyGlobal.PubNoTrailer + "Factura No. " + Program.MyGlobal.PubFact, "");
+                    LogFaltantes("Intentando envio. Destinatarios='" + Cuentas + Vendedor + "'");
                     bool enviado = Fr1.SendMail(Cuentas + Vendedor, "", cap, "Envio De Faltantes de Embarques " + Program.MyGlobal.PubNoTrailer.Trim() + "Factura No. " + Program.MyGlobal.PubFact, "");
+                    LogFaltantes("Resultado envio=" + enviado);
                     if (enviado)
                     {
                         thisConnecion.Open();
@@ -2367,6 +2370,16 @@ namespace Embarques
             excel.ActiveWorkbook.SaveAs(Archivo);
             excel.ActiveWorkbook.Close();
             excel.Application.Quit();
+        }
+
+        // Diagnostico del envio de faltantes: C:\Reportes\log_faltantes.txt
+        private static void LogFaltantes(string texto)
+        {
+            try
+            {
+                File.AppendAllText(@"C:\Reportes\log_faltantes.txt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + texto + Environment.NewLine);
+            }
+            catch { }
         }
 
         public void SendMailCedis(string Dest, string Archivo, string mBody, string mAsunto, string ArchivoPDF, string Pedidos)
